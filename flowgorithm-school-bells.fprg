@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="flowgorithm-school-bells"/>
+        <attribute name="authors" value="ADMIN"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-13 12:33:13 "/>
+        <attribute name="created" value="QURNSU47REFWTEFURElMU0hPRDsyMDI2LTEyLTEzOyIxMjoyMzo0NCAiOzI1MTI="/>
+        <attribute name="edited" value="QURNSU47REFWTEFURElMU0hPRDsyMDI2LTEyLTEzOyIxMjozMzoxMyAiOzE7MjYxNw=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="hour, minute, length, pause, lessons, t" type="Integer" array="False" size=""/>
+            <declare name="startText, endText" type="String" array="False" size=""/>
+            <input variable="hour"/>
+            <input variable="minute"/>
+            <input variable="length"/>
+            <input variable="pause"/>
+            <input variable="lessons"/>
+            <assign variable="t" expression="hour * 60 + minute"/>
+            <assign variable="startText" expression="(t - t % 60) / 60 &amp; &quot;:&quot; &amp; t % 60"/>
+            <assign variable="endText" expression="((t + length) - (t + length) % 60) / 60 &amp; &quot;:&quot; &amp; (t + length) % 60"/>
+            <output expression="&quot;&#1059;&#1088;&#1086;&#1082; 1: &quot; &amp; startText &amp; &quot; - &quot; &amp; endText" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
