@@ -4,15 +4,16 @@
         <attribute name="name" value="flowgorithm-school-bells"/>
         <attribute name="authors" value="ADMIN"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-13 01:29:16 "/>
+        <attribute name="saved" value="2026-12-13 04:56:29 "/>
         <attribute name="created" value="QURNSU47REFWTEFURElMU0hPRDsyMDI2LTEyLTEzOyIxMjoyMzo0NCAiOzI1MTI="/>
-        <attribute name="edited" value="QURNSU47REFWTEFURElMU0hPRDsyMDI2LTEyLTEzOyIwMToyOToxNiAiOzI7MjYyNA=="/>
+        <attribute name="edited" value="QURNSU47REFWTEFURElMU0hPRDsyMDI2LTEyLTEzOyIwNDo1NjoyOSAiOzM7MjYzMg=="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
             <declare name="hour, minute, length, pause, lessons, t" type="Integer" array="False" size=""/>
             <declare name="startText, endText" type="String" array="False" size=""/>
+            <declare name="k" type="Integer" array="False" size=""/>
             <input variable="hour"/>
             <while expression="hour &lt; 7 or hour &gt; 12">
                 <output expression="&quot;&#1063;&#1072;&#1089; &#1086;&#1090; 7 &#1076;&#1086; 12&quot;" newline="True"/>
@@ -39,24 +40,40 @@
                 <input variable="lessons"/>
             </while>
             <assign variable="t" expression="hour * 60 + minute"/>
-            <if expression="t % 60 &lt; 10">
-                <then>
-                    <assign variable="startText" expression="(t - t % 60) / 60 &amp; &quot;:0&quot; &amp; t % 60"/>
-                </then>
-                <else>
-                    <assign variable="startText" expression="(t - t % 60) / 60 &amp; &quot;:&quot; &amp; t % 60"/>
-                </else>
-            </if>
-            <assign variable="t" expression="t + length"/>
-            <if expression="t % 60 &lt; 10">
-                <then>
-                    <assign variable="endText" expression="(t - t % 60) / 60 &amp; &quot;:0&quot; &amp; t % 60"/>
-                </then>
-                <else>
-                    <assign variable="endText" expression="(t - t % 60) / 60 &amp; &quot;:&quot; &amp; t % 60"/>
-                </else>
-            </if>
-            <output expression="&quot;&#1059;&#1088;&#1086;&#1082; 1: &quot; &amp; startText &amp; &quot; - &quot; &amp; endText" newline="True"/>
+            <for variable="k" start="1" end="lessons" direction="inc" step="1">
+                <if expression="t % 60 &lt; 10">
+                    <then>
+                        <assign variable="startText" expression="(t - t % 60) / 60 &amp; &quot;:0&quot; &amp; t % 60"/>
+                    </then>
+                    <else>
+                        <assign variable="startText" expression="(t - t % 60) / 60 &amp; &quot;:&quot; &amp; t % 60"/>
+                    </else>
+                </if>
+                <assign variable="t" expression="t + length"/>
+                <if expression="t % 60 &lt; 10">
+                    <then>
+                        <assign variable="endText" expression="(t - t % 60) / 60 &amp; &quot;:0&quot; &amp; t % 60"/>
+                    </then>
+                    <else>
+                        <assign variable="endText" expression="(t - t % 60) / 60 &amp; &quot;:&quot; &amp; t % 60"/>
+                    </else>
+                </if>
+                <output expression="&quot;&#1059;&#1088;&#1086;&#1082; &quot; &amp; k &amp; &quot;: &quot; &amp; startText &amp; &quot; - &quot; &amp; endText" newline="True"/>
+                <if expression="k &lt; lessons">
+                    <then>
+                        <if expression="k == 3">
+                            <then>
+                                <assign variable="t" expression="t + 2 * pause"/>
+                            </then>
+                            <else>
+                                <assign variable="t" expression="t + pause"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <output expression="&quot;&#1055;&#1086;&#1089;&#1083;&#1077;&#1076;&#1085;&#1080;&#1081; &#1079;&#1074;&#1086;&#1085;&#1086;&#1082;: &quot; &amp; endText" newline="True"/>
         </body>
     </function>
     <function name="&#1086;&#1086;&#1083;" type="Integer" variable="">
