@@ -4,9 +4,9 @@
         <attribute name="name" value="flowgorithm-school-bells"/>
         <attribute name="authors" value="ADMIN"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-13 12:33:13 "/>
+        <attribute name="saved" value="2026-12-13 01:29:16 "/>
         <attribute name="created" value="QURNSU47REFWTEFURElMU0hPRDsyMDI2LTEyLTEzOyIxMjoyMzo0NCAiOzI1MTI="/>
-        <attribute name="edited" value="QURNSU47REFWTEFURElMU0hPRDsyMDI2LTEyLTEzOyIxMjozMzoxMyAiOzE7MjYxNw=="/>
+        <attribute name="edited" value="QURNSU47REFWTEFURElMU0hPRDsyMDI2LTEyLTEzOyIwMToyOToxNiAiOzI7MjYyNA=="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
@@ -14,14 +14,53 @@
             <declare name="hour, minute, length, pause, lessons, t" type="Integer" array="False" size=""/>
             <declare name="startText, endText" type="String" array="False" size=""/>
             <input variable="hour"/>
+            <while expression="hour &lt; 7 or hour &gt; 12">
+                <output expression="&quot;&#1063;&#1072;&#1089; &#1086;&#1090; 7 &#1076;&#1086; 12&quot;" newline="True"/>
+                <input variable="hour"/>
+            </while>
             <input variable="minute"/>
+            <while expression="minute &lt; 0 or minute &gt; 59">
+                <output expression="&quot;&#1052;&#1080;&#1085;&#1091;&#1090;&#1099; &#1086;&#1090; 0 &#1076;&#1086; 59&quot;" newline="True"/>
+                <input variable="minute"/>
+            </while>
             <input variable="length"/>
+            <while expression="length &lt; 30 or length &gt; 90">
+                <output expression="&quot;&#1059;&#1088;&#1086;&#1082; &#1086;&#1090; 30 &#1076;&#1086; 90 &#1084;&#1080;&#1085;&#1091;&#1090;&quot;" newline="True"/>
+                <input variable="length"/>
+            </while>
             <input variable="pause"/>
+            <while expression="pause &lt; 5 or pause &gt; 30">
+                <output expression="&quot;&#1055;&#1077;&#1088;&#1077;&#1084;&#1077;&#1085;&#1072; &#1086;&#1090; 5 &#1076;&#1086; 30 &#1084;&#1080;&#1085;&#1091;&#1090;&quot;" newline="True"/>
+                <input variable="pause"/>
+            </while>
             <input variable="lessons"/>
+            <while expression="lessons &lt; 1 or lessons &gt; 8">
+                <output expression="&quot;&#1059;&#1088;&#1086;&#1082;&#1086;&#1074; &#1086;&#1090; 1 &#1076;&#1086; 8&quot;" newline="True"/>
+                <input variable="lessons"/>
+            </while>
             <assign variable="t" expression="hour * 60 + minute"/>
-            <assign variable="startText" expression="(t - t % 60) / 60 &amp; &quot;:&quot; &amp; t % 60"/>
-            <assign variable="endText" expression="((t + length) - (t + length) % 60) / 60 &amp; &quot;:&quot; &amp; (t + length) % 60"/>
+            <if expression="t % 60 &lt; 10">
+                <then>
+                    <assign variable="startText" expression="(t - t % 60) / 60 &amp; &quot;:0&quot; &amp; t % 60"/>
+                </then>
+                <else>
+                    <assign variable="startText" expression="(t - t % 60) / 60 &amp; &quot;:&quot; &amp; t % 60"/>
+                </else>
+            </if>
+            <assign variable="t" expression="t + length"/>
+            <if expression="t % 60 &lt; 10">
+                <then>
+                    <assign variable="endText" expression="(t - t % 60) / 60 &amp; &quot;:0&quot; &amp; t % 60"/>
+                </then>
+                <else>
+                    <assign variable="endText" expression="(t - t % 60) / 60 &amp; &quot;:&quot; &amp; t % 60"/>
+                </else>
+            </if>
             <output expression="&quot;&#1059;&#1088;&#1086;&#1082; 1: &quot; &amp; startText &amp; &quot; - &quot; &amp; endText" newline="True"/>
         </body>
+    </function>
+    <function name="&#1086;&#1086;&#1083;" type="Integer" variable="">
+        <parameters/>
+        <body/>
     </function>
 </flowgorithm>
